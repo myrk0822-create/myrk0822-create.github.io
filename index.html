@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>葉晏君｜個人簡介與數位創新研究願景</title>
+  <title>葉晏君 Yeh Yen-Chun｜跨界整合：科技底蘊與職人精神</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf7f2;
-      --surface: #ffffff;
-      --surface-soft: #f3ede2;
-      --ink: #1f1d1a;
-      --muted: #5c564e;
-      --accent: #8b5a2b;
-      --accent-light: #efe3d2;
-      --border: #e6dfd3;
-      --radius: 16px;
-      --shadow: 0 8px 28px rgba(31, 29, 26, 0.06);
+      --washi: #f7f5f0;
+      --paper: #ffffff;
+      --ink: #242629;
+      --muted: #66696e;
+      --indigo: #2f3e4e;     /* 靛青藍：科技與系統 */
+      --matcha: #6f8f72;     /* 抹茶綠：茶文化與感性 */
+      --gold: #b3945d;       /* 金茶色：跨界整合 */
+      --line: #e2ddd3;
+      --soft-indigo: #edf0f3;
+      --soft-matcha: #eff4ef;
+      --soft-gold: #f6f1e6;
     }
 
     * {
@@ -32,426 +33,581 @@
     }
 
     body {
-      background: var(--bg);
+      background-color: var(--washi);
+      background-image: radial-gradient(rgba(179, 148, 93, 0.08) 1px, transparent 0);
+      background-size: 28px 28px;
       color: var(--ink);
       font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.75;
+      font-weight: 400;
+      line-height: 1.85;
+      letter-spacing: 0.02em;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 40px 24px 72px;
+      padding: 0 24px 80px;
     }
 
-    /* 頂部導覽 */
-    .topnav {
+    /* 導覽列 */
+    header.nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 24px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
     }
 
     .brand {
       font-family: "Noto Serif TC", serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--indigo);
+      letter-spacing: 0.08em;
     }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 22px;
+      font-size: 0.9rem;
     }
 
     .nav-links a {
       color: var(--muted);
-      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
-      text-decoration: none;
+      color: var(--gold);
     }
 
-    /* 主視覺卡片 */
+    /* 主視覺 Hero */
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 32px;
-      box-shadow: var(--shadow);
-      margin-bottom: 28px;
+      padding: 64px 0 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--accent-light);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-family: "Noto Serif TC", serif;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      line-height: 1.3;
-      margin-bottom: 12px;
-      color: var(--ink);
-    }
-
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .hero-summary {
-      background: var(--surface-soft);
-      border-left: 4px solid var(--accent);
-      padding: 16px 20px;
-      border-radius: 0 10px 10px 0;
-      color: var(--ink);
-      font-size: 0.98rem;
-    }
-
-    /* 區塊通用樣式 */
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow);
+    .kamon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 24px;
     }
 
-    .section-tag {
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 4px;
+    .kamon-shape {
+      width: 22px;
+      height: 22px;
+      transform: rotate(45deg);
+      border-radius: 3px;
+    }
+
+    .kamon-indigo { background: var(--indigo); }
+    .kamon-gold { background: var(--gold); width: 16px; height: 16px; }
+    .kamon-matcha { background: var(--matcha); border-radius: 50% 0 50% 0; }
+
+    .hero-tag {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .hero-name {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.15rem;
+      color: var(--indigo);
+      margin-bottom: 18px;
+    }
+
+    .hashtags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hashtags span {
+      padding: 4px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 999px;
+    }
+
+    /* 區塊通用 */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .section-num {
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
     }
 
     h2 {
       font-family: "Noto Serif TC", serif;
-      font-size: 1.45rem;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--indigo);
+      letter-spacing: 0.05em;
     }
 
-    h3 {
-      font-size: 1.12rem;
-      margin: 20px 0 10px;
-      color: var(--ink);
-    }
-
-    p {
-      margin-bottom: 14px;
-      color: #2d2a26;
-    }
-
-    /* 價值主張網格 */
-    .grid-2 {
+    /* 雙引擎 */
+    .engines {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
     }
 
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
+    .engine-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 32px 28px;
+      border-top: 3px solid var(--indigo);
     }
 
-    .card-title {
+    .engine-card.culture {
+      border-top-color: var(--matcha);
+    }
+
+    .big-stat {
+      font-family: "Noto Serif TC", serif;
+      font-size: 2.6rem;
       font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 8px;
-      font-size: 1.02rem;
+      line-height: 1.2;
+      color: var(--indigo);
+      margin-bottom: 6px;
     }
 
-    .card p {
-      margin-bottom: 0;
+    .engine-card.culture .big-stat {
+      color: var(--matcha);
+    }
+
+    .engine-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .engine-list {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .engine-list li {
+      padding: 4px 0;
+    }
+
+    .engine-list li::before {
+      content: "— ";
+      color: var(--gold);
+    }
+
+    /* 數據條 */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* 企業標籤 */
+    .clients {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .client-tag {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      color: var(--indigo);
+    }
+
+    /* 職涯時間軸 */
+    .timeline {
+      display: grid;
+      gap: 20px;
+      border-left: 2px solid var(--line);
+      padding-left: 24px;
+      margin-left: 8px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--indigo);
+      border: 2px solid var(--washi);
+    }
+
+    .tl-item.culture::before { background: var(--matcha); }
+    .tl-item.gold::before { background: var(--gold); }
+
+    .tl-year {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .tl-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 4px 0 8px;
+    }
+
+    .tl-desc {
       font-size: 0.94rem;
       color: var(--muted);
     }
 
-    /* 專業認證表格 */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 14px;
+    /* 認證網格 */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.94rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* 引言區塊 */
-    blockquote {
-      margin: 18px 0;
-      padding: 16px 20px;
-      background: var(--accent-light);
-      border-radius: 12px;
-      font-family: "Noto Serif TC", serif;
-      font-size: 1rem;
-      color: var(--ink);
-      line-height: 1.8;
-    }
-
-    /* 列表樣式 */
-    ul.clean-list {
-      padding-left: 20px;
-      margin-top: 8px;
-    }
-
-    ul.clean-list li {
-      margin-bottom: 10px;
-      color: #2d2a26;
-    }
-
-    .topic-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .cert-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
       padding: 20px;
-      margin: 16px 0;
     }
 
-    .topic-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
+    .cert-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      margin-bottom: 10px;
+      background: var(--soft-indigo);
+      color: var(--indigo);
+    }
+
+    .cert-card.jp .cert-badge {
+      background: var(--soft-matcha);
+      color: var(--matcha);
+    }
+
+    .cert-title {
+      font-weight: 600;
+      font-size: 1rem;
       margin-bottom: 6px;
     }
 
-    .topic-title {
+    .cert-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* 引言 */
+    .quote {
+      background: var(--soft-gold);
+      border-left: 3px solid var(--gold);
+      padding: 28px 32px;
       font-family: "Noto Serif TC", serif;
       font-size: 1.15rem;
-      font-weight: 700;
+      line-height: 1.9;
+      color: var(--indigo);
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    /* 聯絡方式 */
+    .contact-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .contact-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.1rem;
+      color: var(--indigo);
       margin-bottom: 10px;
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .contact-list li {
+      margin-bottom: 6px;
     }
 
     footer {
       text-align: center;
+      padding-top: 40px;
+      font-size: 0.84rem;
       color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 32px;
+      letter-spacing: 0.06em;
     }
 
     @media (max-width: 600px) {
-      .hero, section {
-        padding: 24px 18px;
-      }
+      .hero { padding: 44px 0 36px; }
+      section { padding: 36px 0; }
+      .quote { padding: 20px; font-size: 1.02rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <nav class="topnav" aria-label="頁面導覽">
-      <div class="brand">葉晏君｜數位轉型與創新研究</div>
-      <div class="nav-links">
-        <a href="#overview">專業總覽</a>
-        <a href="#credentials">專業資質</a>
-        <a href="#it-practice">科技實踐</a>
-        <a href="#cross-domain">跨域創新</a>
-        <a href="#research">研究願景</a>
-      </div>
-    </nav>
-
-    <header class="hero">
-      <span class="badge">個人簡介｜數位轉型 × 跨界創新 × 研究願景</span>
-      <h1>葉晏君</h1>
-      <p class="subtitle">融合科技嚴謹與文化感性的整合式思維者｜20 年資訊系統管理 × 跨界數位轉型 × 文創營銷實踐</p>
-      <div class="hero-summary">
-        跨越 20 年職涯實踐，將 <strong>PMP（國際專案管理師）</strong> 的高階邏輯框架與 <strong>數位轉型戰略</strong> 深度融合，橫跨 B2B 技術治理與 B2C 體驗經濟，致力於為企業與傳統文化產業建構具備文化溫度與數位韌性的商業模型。
-      </div>
+    <header class="nav">
+      <div class="brand">葉晏君｜Yeh Yen-Chun</div>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#engines">雙引擎</a>
+        <a href="#timeline">職涯進化</a>
+        <a href="#achievements">企業實績</a>
+        <a href="#certs">專業認證</a>
+        <a href="#vision">願景與聯絡</a>
+      </nav>
     </header>
 
     <main>
-      <!-- 1. 專業總覽 -->
-      <section id="overview">
-        <div class="section-tag">01 / PROFESSIONAL OVERVIEW</div>
-        <h2>專業總覽：融合科技嚴謹與文化感性的整合式思維</h2>
-        <p>
-          葉晏君，跨越 20 年的職涯實踐，是一位深耕於資訊系統管理與文創產業營銷的「整合式思維者」。其職涯核心在於將 PMP（國際專案管理師）的高階邏輯框架，與數位轉型戰略深度融合，成功跨越 B2B 技術治理與 B2C 體驗經濟的藩籬。這不只是職務的轉移，而是以系統思考為核心，為企業建構具備文化溫度與數位韌性的商業模型。
-        </p>
+      <!-- Hero -->
+      <div class="hero">
+        <div class="kamon" aria-hidden="true">
+          <span class="kamon-shape kamon-indigo"></span>
+          <span class="kamon-shape kamon-gold"></span>
+          <span class="kamon-shape kamon-matcha"></span>
+        </div>
+        <div class="hero-tag">BRIDGING TECH &amp; CULTURE</div>
+        <h1>跨界整合：科技底蘊與職人精神的完美交會</h1>
+        <div class="hero-name">葉晏君 Yeh Yen-Chun｜跨域整合的數位轉型與文化推廣專家</div>
+        <div class="hashtags">
+          <span>#數位轉型</span>
+          <span>#跨界商業開發</span>
+          <span>#文化體驗推廣</span>
+        </div>
+      </div>
 
-        <h3>核心價值主張（Value Propositions）</h3>
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">數位轉型戰略建築師</div>
-            <p>具備主導百億規模企業（如聯電、華邦電子、巨大集團、台灣康寧、DHL）數位地圖規劃之實力，協助超過百家企業完成 ERP、SCM 與財務系統上雲端的部署。</p>
+      <!-- 01 雙引擎 -->
+      <section id="engines">
+        <div class="section-head">
+          <span class="section-num">零一</span>
+          <h2>驅動創新的雙引擎</h2>
+        </div>
+        <div class="engines">
+          <div class="engine-card">
+            <div class="big-stat">20 年</div>
+            <div class="engine-title">IT 資訊系統與 PMP 專案管理</div>
+            <ul class="engine-list">
+              <li>嚴謹架構與風險預警控管</li>
+              <li>大局觀與跨部門協調</li>
+              <li>B2B 企業級客戶經營</li>
+            </ul>
           </div>
-          <div class="card">
-            <div class="card-title">跨境數位貿易專家</div>
-            <p>運用 PMP 專案管理手法，將日本茶農契作與跨境營銷標準化，建立具備跨國信任度的供應鏈管理機制。</p>
-          </div>
-          <div class="card">
-            <div class="card-title">顧問式溝通領航者</div>
-            <p>台灣少數同時持有 PMP 與 CERP 認證之業務專家，能精準將模糊的商業需求轉譯為高效率的技術開發路徑。</p>
-          </div>
-          <div class="card">
-            <div class="card-title">產學共好影響力</div>
-            <p>獲文化部認證為「文化推廣大使」，並具備企業內訓與學術講師資歷，受邀各大學校及社區大學擔任課程講師，專精於跨領域知識的結構化傳遞。</p>
+          <div class="engine-card culture">
+            <div class="big-stat">6 年+</div>
+            <div class="engine-title">台日跨境電商與文創職人推廣</div>
+            <ul class="engine-list">
+              <li>敏捷思維與市場趨勢洞察</li>
+              <li>用戶同理心與品牌包裝企劃</li>
+              <li>B2C 跨境供應鏈與茶農契作</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <!-- 2. 核心專業資質 -->
-      <section id="credentials">
-        <div class="section-tag">02 / CORE CREDENTIALS</div>
-        <h2>核心專業資質：標準化管理與跨域職人認證</h2>
-        <p>
-          在當前數位轉型的轉折點，產業競爭的核心已從單一技術的導入，演進為「社會技術系統（Socio-technical Systems）」的深度整合。具備超過 20 年資訊系統整合（SI）與大型專案管理經驗，深度參與逾百家跨國企業的核心數位建設，並在職涯中軸線上將嚴謹的 IT 治理邏輯跨足至傳統文化產業，協助創立日本茶電商品牌，實現從「硬核技術」到「文化內容」的雙向賦能。
-        </p>
-
-        <blockquote>
-          「數位轉型不應僅是工具的更迭，更是組織邏輯與文化敘事的重構。致力於站在科技與人文的交匯點，透過跨領域的系統化建構，探索數位創新的實踐邊界，是我感到最榮耀最開心的時光。」
-        </blockquote>
-
-        <p>
-          這段深耕 IT 實務並橫跨文化創業的非典型歷程，讓我意識到數位工具在活化傳統產業時的巨大潛力與研究空白。期盼將過去二十載的實戰經驗與理論高度的研究產出結合，探究在數位生態系中，如何透過創新策略驅動傳統價值鏈的典範轉移。
-        </p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>類別</th>
-                <th>認證項目</th>
-                <th>數位創新應用價值</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>專案管理</strong></td>
-                <td>國際專案管理師 PMP（台灣第 1200 位）</td>
-                <td>作為管理核心，確保數位轉型專案在複雜變數下精準控管風險與時程。</td>
-              </tr>
-              <tr>
-                <td><strong>數位轉型</strong></td>
-                <td>CERP 配銷顧問師專業認證</td>
-                <td>將 ERP 流程優化之實務，轉化為企業資源配置與數據化決策的基準。</td>
-              </tr>
-              <tr>
-                <td><strong>數位貿易</strong></td>
-                <td>日本國核發日本茶顧問 / SSI 國際唎酒師</td>
-                <td>作為「數位供應鏈信任指標」，支撐跨境電商之產品溯源與高品質契作管理。</td>
-              </tr>
-              <tr>
-                <td><strong>國際溝通</strong></td>
-                <td>JLPT N3 日檢認證</td>
-                <td>消除國際商貿資訊落差，直接對接日本上游廠商，實現數位化直接供應體系。</td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- 02 職涯進化論 -->
+      <section id="timeline">
+        <div class="section-head">
+          <span class="section-num">零二</span>
+          <h2>職涯進化論</h2>
         </div>
-      </section>
-
-      <!-- 3. 科技實踐篇 -->
-      <section id="it-practice">
-        <div class="section-tag">03 / ENTERPRISE IT PRACTICE</div>
-        <h2>科技實踐篇：深耕資訊系統與大型數位轉型專案</h2>
-        <p>
-          在科技產業的高強度環境下，資訊系統導入的本質是「營運效率的戰略革新」。曾任職於鼎新電腦、逸凡科技及緯創軟體，擔任經理及 Client Success Manager 等核心職務，專注於為中大型集團建構數位營運地圖。
-        </p>
-
-        <h3>特殊事蹟與權威獎項</h3>
-        <ul class="clean-list">
-          <li><strong>管理方法論（PMP / CERP）：</strong>作為台灣第 1200 位 PMP 認證者，不僅將專案管理視為工具，更將其視為處理「高不確定性創新專案」的方法論基礎。</li>
-          <li><strong>特殊成就與教學產出：</strong>連三年獲得「銷售菁英獎」與「最佳績效獎」，展現市場敏銳度；擔任文化部推廣大使與大學講師，則展現將實務經驗轉化為知識產出的轉譯能力。</li>
-        </ul>
-      </section>
-
-      <!-- 4. 跨域創新實踐 -->
-      <section id="cross-domain">
-        <div class="section-tag">04 / CROSS-DISCIPLINARY PIVOT</div>
-        <h2>跨域創新實踐：從 IT 架構師到文化創業者</h2>
-        <p>
-          2010 年至 2020 年間，是實踐跨領域整合的高峰期。自 2010 年起進入為期五年的「市場觀察與文化沉浸期」，深入研究日本文化與兩岸電商趨勢，並於 2015 年協助台日文化推廣協會成立「美茶商行」。
-        </p>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">營銷創新：基於數據的 B2C 轉型</div>
-            <p>將 B2B 的 CRM（客戶關係管理）邏輯應用於精緻日本茶市場，透過網站後端數據分析與消費行為追蹤，精準設定產品定位與定價策略，並在嘉義文創園區等地進行虛實整合推廣。</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">1999 – 2012</div>
+            <div class="tl-title">科技深耕期</div>
+            <p class="tl-desc">任職鼎新電腦、哈瑪星科技、逸凡科技，建立 PMP 專案管理與百大企業 ERP、CRM、人資系統數位轉型基礎。</p>
           </div>
-          <div class="card">
-            <div class="card-title">文化整合：供應鏈數位化與契作管理</div>
-            <p>將 IT 業的「供應商評鑑與品質管理」框架應用於跨國採購，直接與日本茶農契作管理，從源頭控管品質與成本，改善傳統文化產業供應鏈連結不易的痛點。</p>
+          <div class="tl-item culture">
+            <div class="tl-year">2015 – 2021</div>
+            <div class="tl-title">文化跨界期</div>
+            <p class="tl-desc">創立「美茶商行」，親赴日本茶農契作，整合商品企劃、網站營運與 B2C 跨境電商，取得多項日本官方職人認證與文化推廣大使資格。</p>
           </div>
-          <div class="card">
-            <div class="card-title">知識轉化：模組化的文化傳播</div>
-            <p>身為文化部認證的「文化推廣大使」，將複雜的茶道知識轉化為「可規模化」的模組課程，延伸 IT 系統分析與設計思維，於社區大學與企業內訓建立結構化社群連結。</p>
+          <div class="tl-item gold">
+            <div class="tl-year">2021 – 至今</div>
+            <div class="tl-title">整合領航期</div>
+            <p class="tl-desc">任職緯創軟體（Wistron ITS）Client Success Manager，將敏捷商業思維帶入大型集團資訊系統專案交付。</p>
           </div>
         </div>
       </section>
 
-      <!-- 5. 研究願景與未來方向 -->
-      <section id="research">
-        <div class="section-tag">05 / RESEARCH VISION</div>
-        <h2>研究願景與未來方向：數位創新研究的學術承諾</h2>
-        <p>
-          站在職涯的第二曲線，選擇投入「數位創新」研究，並非僅是為了尋找職場工具，而是基於對「數位工具如何重構文化價值」的深度反思。
-        </p>
+      <!-- 03 企業實績 -->
+      <section id="achievements">
+        <div class="section-head">
+          <span class="section-num">零三</span>
+          <h2>百大企業數位轉型與業務戰績</h2>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-num">100+</div>
+            <div class="kpi-label">中大型企業核心系統導入</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">500 家</div>
+            <div class="kpi-label">成功開發成交中小企業</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">連續 3 年</div>
+            <div class="kpi-label">鼎新電腦最佳績效獎（2006–2008）</div>
+          </div>
+        </div>
+        <div class="clients">
+          <span class="client-tag">聯華電子</span>
+          <span class="client-tag">巨大集團</span>
+          <span class="client-tag">DHL</span>
+          <span class="client-tag">台灣康寧</span>
+          <span class="client-tag">日月光集團</span>
+          <span class="client-tag">奇美集團</span>
+          <span class="client-tag">華邦電子</span>
+          <span class="client-tag">南茂科技</span>
+        </div>
+      </section>
 
-        <div class="topic-box">
-          <div class="topic-label">擬定研究課題</div>
-          <div class="topic-title">《傳統文化產業的數位演進：以數位創新與 AI 分析建構精緻遺產市場之數位轉型框架》</div>
-          <p style="margin-bottom: 0;">
-            探討如何將過往在緯創、鼎新累積的 ERP / PMP 邏輯，應用於如「茶文化」等面臨數位落差的傳統利基市場。
-          </p>
+      <!-- 04 專業認證 -->
+      <section id="certs">
+        <div class="section-head">
+          <span class="section-num">零四</span>
+          <h2>雙軌專業認證與文化影響力</h2>
+        </div>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <span class="cert-badge">專案與系統</span>
+            <div class="cert-title">PMP 國際專案管理師</div>
+            <div class="cert-note">台灣第 1200 位取得者；台灣首位同時持有 PMP 與 ERP 顧問認證的業務工作者。</div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-badge">數位轉型</span>
+            <div class="cert-title">CERP 配銷顧問師（2004）</div>
+            <div class="cert-note">精準控管 ERP 流程優化、風險與財務成本。</div>
+          </div>
+          <div class="cert-card jp">
+            <span class="cert-badge">日本職人</span>
+            <div class="cert-title">日本茶アドバイザー（2017）／LDS 日本茶品評師（2019）</div>
+            <div class="cert-note">深化台日跨境茶農契作信任與產品價值。</div>
+          </div>
+          <div class="cert-card jp">
+            <span class="cert-badge">國際認證</span>
+            <div class="cert-title">SSI 國際唎酒師（2020）／JLPT N3</div>
+            <div class="cert-note">無障礙對接日本上游供應鏈與商務談判。</div>
+          </div>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.94rem; color: var(--muted);">
+          <strong>文化推廣大使（文化部認證）：</strong>擔任企業內訓講師、嘉義文創園區日本活動講師、社區大學日本茶專任講師與阿里山世界遺產協會市集指導講師，將複雜系統與文化知識轉化為易懂的模組化內容。
+        </p>
+      </section>
+
+      <!-- 05 願景與聯絡 -->
+      <section id="vision">
+        <div class="section-head">
+          <span class="section-num">零五</span>
+          <h2>研究願景與合作對話</h2>
+        </div>
+        <p style="color: var(--muted); font-size: 0.96rem; margin-bottom: 16px;">
+          <strong>研究課題：</strong>《傳統文化產業的數位演進：以數位創新與 AI 分析建構精緻遺產市場之數位轉型框架》——結合 20 年 ERP / PMP 邏輯與文化創業經驗，探索傳統產業數位轉型路徑。
+        </p>
+        <div class="quote">
+          「我相信，整合式思維與溝通能力，是在快速變動的世界中創造價值的關鍵。」
         </div>
 
-        <ul class="clean-list">
-          <li><strong>實務與理論的橋接：</strong>運用 20 年專案經驗，分析企業在數位轉型過程中如何平衡技術風險與組織彈性，提出具實踐價值的數位轉型路徑圖。</li>
-          <li><strong>學術與實務交融：</strong>結合 20 年 IT 產業的「硬核實力」與 10 年文化創業的「人文溫度」，透過跨領域學術淬煉，轉化為具理論高度的創新見解，成為數位轉型浪潮中的實踐型學者。</li>
-        </ul>
+        <div class="contact-card" style="margin-top: 28px;">
+          <div>
+            <div class="contact-title">合作方向</div>
+            <ul class="contact-list">
+              <li>期望領域：業務經理、產品／專案事業處主管</li>
+              <li>期望產業：軟體網路、藝文、消費性電子</li>
+              <li>地點偏好：嘉義、台中、東北亞、大陸地區</li>
+            </ul>
+          </div>
+          <div>
+            <div class="contact-title">聯絡方式</div>
+            <ul class="contact-list">
+              <li>Email：contact@yenchun.com（或依需求替換）</li>
+              <li>LinkedIn：linkedin.com/in/yehyenchun</li>
+              <li>可上班日：錄取後一個月</li>
+            </ul>
+          </div>
+        </div>
       </section>
     </main>
 
     <footer>
-      葉晏君 個人簡介與研究願景｜GitHub Pages 展示版
+      葉晏君 Yeh Yen-Chun｜科技底蘊 × 職人精神｜GitHub Pages
     </footer>
   </div>
 </body>
